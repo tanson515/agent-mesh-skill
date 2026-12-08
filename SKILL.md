@@ -13,7 +13,7 @@ whenToUse: 用户要求“让另一台机器/某个 agent 干活”、把任务�
 
 1. `node "$AGENT_MESH_HOME/mesh.mjs" health` 能通 → 网关在跑。
 2. 不通就先启动网关：`node "$AGENT_MESH_HOME/gateway.mjs"`（Windows 可用 `start-mesh.ps1`）。
-3. 还不通看 `data/gateway.log`。
+3. 还不通看 gateway 的 stdout（用 `start-mesh.ps1` 启动时会重定向到 `data/gateway.log`，直接 `node gateway.mjs` 只打到控制台）。
 
 ## 优先用 MCP 工具
 
@@ -56,6 +56,7 @@ node mesh.mjs wait <taskId>                    # 等某个任务
   可搜索、筛选、点行看详情，自动刷新）。数据接口 `GET /dashboard/data?limit=500`。
   调用方字段 `from` 由客户端传：MCP 默认 `dsh`，CLI 默认 `cli`，可用 `AGENT_MESH_CALLER` 覆盖。
 - 跨机前确认两边 `token` 一致、网关监听的不是仅回环地址。
+- 网关地址/令牌可用环境变量覆盖：`AGENT_MESH_URL`、`AGENT_MESH_TOKEN`；`send` 的 `timeoutMs` 默认 30 分钟，长任务要显式调大。
 - **会话可见性**：Hermes 适配器新建会话带 `--source cli`（`agents.json` 的 `source` 可改），
   任务会在 Hermes 桌面版作为普通会话出现；codex 适配器在 `codex exec` 结束后会把该 thread 的来源
   从 `exec` 改标成 `cli`（Codex 桌面的 thread 列表白名单不含 exec），**下次启动 Codex 桌面**可见。
