@@ -6,7 +6,11 @@
 
 ## 安装
 
-挑你的 agent 支持的方式：
+```bash
+npx skills add tanson515/agent-mesh-skill
+```
+
+或按你的 agent 支持的方式手动放：
 
 - **支持 SKILL.md 的 agent**（Claude Code、opencode、Hermes、DSH 等）：把本目录放进它的 skills 目录。
 - **通用**：把 `SKILL.md` 的内容并入你的 agent 指令文件（AGENTS.md / CLAUDE.md 等）。
