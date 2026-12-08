@@ -1,0 +1,25 @@
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: SKILL.md frontmatter
+        run: |
+          head -1 SKILL.md | grep -q '^---$'
+          grep -q '^name: ' SKILL.md
+          grep -q '^description: ' SKILL.md
+          echo "frontmatter ok"
+      - name: No leftover placeholders except documented ones
+        run: |
+          if grep -n 'TODO\|FIXME' -R README.md SKILL.md; then
+            echo "found TODO/FIXME" >&2
+            exit 1
+          fi
+          echo "clean"
